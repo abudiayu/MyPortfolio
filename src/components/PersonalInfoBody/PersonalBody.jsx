@@ -6,19 +6,28 @@ import CodeIcon from '@mui/icons-material/Code';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import StarIcon from '@mui/icons-material/Star';
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
+import TerminalTwoToneIcon from '@mui/icons-material/TerminalTwoTone';
+import ArrowBackIosTwoToneIcon from '@mui/icons-material/ArrowBackIosTwoTone';
+import ArrowForwardIosTwoToneIcon from '@mui/icons-material/ArrowForwardIosTwoTone';
+import DataObjectTwoToneIcon from '@mui/icons-material/DataObjectTwoTone';
+import RunningWithErrorsTwoToneIcon from '@mui/icons-material/RunningWithErrorsTwoTone';
+import FormatPaintIcon from '@mui/icons-material/FormatPaint';
+import CropRotateTwoToneIcon from '@mui/icons-material/CropRotateTwoTone';
+import StorageIcon from '@mui/icons-material/Storage';
+import FlutterDashTwoToneIcon from '@mui/icons-material/FlutterDashTwoTone';
 
 /* ───────────────────────── DATA ───────────────────────── */
 
 const clients = [
-  { name: 'Sara Ahmed', role: 'Startup Founder', avatar: 'SA', color: '#5b52f0', stars: 5,
+  { name: 'Sara Ahmed', role: 'Startup Founder', avatar: 'SA', color: '#f8c61a', stars: 5,
     comment: 'Abdul delivered our web app ahead of schedule. Clean code, great communication, and the UI looked exactly like the design. Highly recommend!' },
-  { name: 'Yonas Tesfaye', role: 'E-commerce Owner', avatar: 'YT', color: '#22c55e', stars: 5,
+  { name: 'Yonas Tesfaye', role: 'E-commerce Owner', avatar: 'YT', color: '#7cc4ff', stars: 5,
     comment: 'He built our entire online store from scratch. Fast, responsive, and very professional. Our sales increased after the redesign.' },
-  { name: 'Liya Bekele', role: 'NGO Project Manager', avatar: 'LB', color: '#f59e0b', stars: 5,
+  { name: 'Liya Bekele', role: 'NGO Project Manager', avatar: 'LB', color: '#fdba74', stars: 5,
     comment: 'We needed a donation platform urgently. Abdul handled everything — backend, frontend, and deployment. Exceptional work under pressure.' },
-  { name: 'Dawit Haile', role: 'Tech Blogger', avatar: 'DH', color: '#a78bfa', stars: 5,
+  { name: 'Dawit Haile', role: 'Tech Blogger', avatar: 'DH', color: '#a7f3d0', stars: 5,
     comment: 'Redesigned my blog and it now loads 3x faster. The attention to detail in the typography and layout was impressive. Will work with him again.' },
-  { name: 'Meron Girma', role: 'Restaurant Owner', avatar: 'MG', color: '#fb923c', stars: 5,
+  { name: 'Meron Girma', role: 'Restaurant Owner', avatar: 'MG', color: '#c4d4e6', stars: 5,
     comment: 'Our restaurant website now gets more reservations online. Abdul made it mobile-friendly and easy to update. Great experience overall.' },
 ];
 
@@ -26,35 +35,35 @@ const clients = [
 const books = [
   {
     id: 'think', title: 'Think and Grow Rich', author: 'Napoleon Hill', year: 1937,
-    genre: 'Mindset', tag: 'Business Mind', bg: '#4a4210', accent: '#e0cf2a',
+    genre: 'Mindset', tag: 'Business Mind', bg: '#4a4210', accent: '#f8c61a',
     synopsis: 'A classic study of the habits behind lasting success. Its core claim: a burning, specific desire plus a clear plan and stubborn persistence beats talent alone.',
     ideas: ['Turn a vague wish into a specific, written goal.', 'Persistence is a skill you practise, not a mood.', 'Learn from a small circle of people who push you.'],
     note: 'The book that made me write my goals down — and look at them every day.',
   },
   {
     id: 'richdad', title: 'Rich Dad Poor Dad', author: 'Robert Kiyosaki', year: 1997,
-    genre: 'Finance', tag: 'Money Mindset', bg: '#7f1d1d', accent: '#f04c10',
+    genre: 'Finance', tag: 'Money Mindset', bg: '#7f1d1d', accent: '#fb923c',
     synopsis: 'Two father figures, two very different attitudes to money. A simple, opinionated introduction to financial literacy and to owning assets instead of chasing paychecks.',
     ideas: ['Know the difference between an asset and a liability.', 'Financial education matters as much as a degree.', 'Work to learn, not only to earn.'],
     note: 'It changed how I think about building things that keep paying me back.',
   },
   {
     id: 'pragmatic', title: 'The Pragmatic Programmer', author: 'Hunt & Thomas', year: 1999,
-    genre: 'Craft', tag: 'Favorite', bg: '#1a3a2a', accent: '#22c55e',
+    genre: 'Craft', tag: 'Favorite', bg: '#14452f', accent: '#34d399',
     synopsis: 'Practical, bite-sized advice on being a programmer who cares about the craft: automate the boring parts, keep code flexible, and never stop learning.',
     ideas: ['Don’t repeat yourself — one source of truth.', 'Build a tracer bullet, then refine.', 'Treat your knowledge like a portfolio and invest weekly.'],
     note: 'My go-to reminder that good engineering is mostly good habits.',
   },
   {
     id: 'clean', title: 'Clean Code', author: 'Robert C. Martin', year: 2008,
-    genre: 'Software', tag: 'Must Read', bg: '#1e3a5f', accent: '#5b52f0',
+    genre: 'Software', tag: 'Must Read', bg: '#16345c', accent: '#7cc4ff',
     synopsis: 'A hands-on guide to writing code other people can read. Names, functions, tests and refactoring, with plenty of before-and-after examples.',
     ideas: ['Names should reveal intent.', 'Small functions that do one thing.', 'Leave the code cleaner than you found it.'],
     note: 'Every component I write now gets one more pass because of this book.',
   },
   {
     id: 'ydkjs', title: 'You Don’t Know JS', author: 'Kyle Simpson', year: 2014,
-    genre: 'JavaScript', tag: 'Technical', bg: '#2a1a0a', accent: '#fb923c',
+    genre: 'JavaScript', tag: 'Technical', bg: '#3a2410', accent: '#fdba74',
     synopsis: 'A deep dive into how JavaScript really works: scope, closures, this, prototypes and types. Dense, but it makes the language feel logical.',
     ideas: ['Scope and closures explain most “weird” bugs.', 'this is decided by how a function is called.', 'Learn coercion rules instead of fearing them.'],
     note: 'Slow reading, huge payoff — my JavaScript got sharper after it.',
@@ -62,14 +71,14 @@ const books = [
   },
   {
     id: 'deepwork', title: 'Deep Work', author: 'Cal Newport', year: 2016,
-    genre: 'Focus', tag: 'Focus', bg: '#1a1a3a', accent: '#a78bfa',
+    genre: 'Focus', tag: 'Focus', bg: '#1f2f55', accent: '#a5b4fc',
     synopsis: 'Why distraction-free, high-concentration work is becoming rare and valuable, and how to build routines that protect it.',
     ideas: ['Schedule deep-work blocks like meetings.', 'Reduce shallow tasks and notifications.', 'End the day with a shutdown ritual.'],
     note: 'The reason my phone stays in another room while I build.',
   },
   {
     id: 'atomic', title: 'Atomic Habits', author: 'James Clear', year: 2018,
-    genre: 'Habits', tag: 'Life Changing', bg: '#3a1a1a', accent: '#f59e0b',
+    genre: 'Habits', tag: 'Life Changing', bg: '#4a2a12', accent: '#ffe08a',
     synopsis: 'Tiny changes, repeated daily, compound into remarkable results. A practical system for building good habits and breaking bad ones.',
     ideas: ['Make it obvious, attractive, easy and satisfying.', 'Aim to become the kind of person who does it.', 'Design your environment so the right choice is the easy one.'],
     note: 'One percent a day is how I approach learning to code, too.',
@@ -77,12 +86,12 @@ const books = [
 ];
 
 const stack = [
-  { name: 'React', desc: 'UI Library', accent: '#61dafb', bg: '#0d2a35', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', tag: '⚡ Favorite' },
-  { name: 'JavaScript', desc: 'Core Language', accent: '#f7df1e', bg: '#2a2600', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', tag: '🔥 Daily Use' },
-  { name: 'Node.js', desc: 'Backend Runtime', accent: '#68a063', bg: '#0d2010', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', tag: '🚀 Backend' },
-  { name: 'Laravel', desc: 'PHP Framework', accent: '#ff2d20', bg: '#2a0800', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg', tag: '💼 Projects' },
-  { name: 'MongoDB', desc: 'NoSQL Database', accent: '#47a248', bg: '#0d2010', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg', tag: '🗄️ Data' },
-  { name: 'Tailwind', desc: 'CSS Framework', accent: '#38bdf8', bg: '#0d2535', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', tag: '🎨 Styling' },
+  { name: 'React', desc: 'UI Library', accent: '#61dafb', bg: '#0d2a35', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', tag: <FlutterDashTwoToneIcon/> },
+  { name: 'JavaScript', desc: 'Core Language', accent: '#f7df1e', bg: '#2a2600', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', tag: <DataObjectTwoToneIcon/> },
+  { name: 'Node.js', desc: 'Backend Runtime', accent: '#68a063', bg: '#0d2010', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', tag:<RunningWithErrorsTwoToneIcon/> },
+  { name: 'Laravel', desc: 'PHP Framework', accent: '#ff2d20', bg: '#2a0800', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg', tag:<CropRotateTwoToneIcon/>},
+  { name: 'MongoDB', desc: 'NoSQL Database', accent: '#47a248', bg: '#0d2010', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg', tag:<StorageIcon/> },
+  { name: 'Tailwind', desc: 'CSS Framework', accent: '#38bdf8', bg: '#0d2535', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', tag:<FormatPaintIcon /> },
 ];
 
 /* ───────────────────────── HELPERS ───────────────────────── */
@@ -123,6 +132,184 @@ function xsc(g, u) {
   const i = Math.min(g.XS.length - 2, Math.floor(a));
   const f = a - i;
   return Math.sign(u) * (g.XS[i] + (g.XS[i + 1] - g.XS[i]) * f);
+}
+
+/* ───────────────────────── HERO (cyberpunk) ───────────────────────── */
+
+// Stat arcs: concentric, centred off-canvas left so they sweep in from the subject.
+const ARC_CX = -110;
+const ARC_CY = 300;
+const ARCS = [
+  { r: 330, a0: -92, a1: 16, dot: -46, num: '3', suf: 'rd', label: 'YEAR STUDENT' },
+  { r: 395, a0: -56, a1: 60, dot: 2, num: '19', suf: '+', label: 'BOOKS READ' },
+  { r: 460, a0: -14, a1: 72, dot: 44, num: '49', suf: '+', label: 'PROJECTS BUILT' },
+];
+const polar = (r, deg) => {
+  const t = (deg * Math.PI) / 180;
+  return [ARC_CX + r * Math.cos(t), ARC_CY + r * Math.sin(t)];
+};
+
+function Hero() {
+  const heroRef = useRef(null);
+  const photoRef = useRef(null);
+  const revealRef = useRef(null);
+  const gridRef = useRef(null);
+
+  // One rAF loop drives both mouse effects: grid parallax + spotlight reveal.
+  useEffect(() => {
+    const hero = heroRef.current;
+    const reduce = prefersReduced();
+    const m = { x: -999, y: -999, nx: 0.5, ny: 0.5 };   // raw pointer target
+    const c = { x: -999, y: -999, ox: 0, oy: 0 };       // eased values
+    let raf;
+
+    const onMove = (e) => {
+      const r = hero.getBoundingClientRect();
+      m.x = e.clientX;
+      m.y = e.clientY;
+      m.nx = (e.clientX - r.left) / r.width;
+      m.ny = (e.clientY - r.top) / r.height;
+      if (c.x === -999) { c.x = m.x; c.y = m.y; }       // don't sweep in from offscreen
+    };
+    const onLeave = () => { m.x = -999; m.y = -999; m.nx = 0.5; m.ny = 0.5; c.x = -999; c.y = -999; };
+
+    hero.addEventListener('pointermove', onMove);
+    hero.addEventListener('pointerleave', onLeave);
+
+    const tick = () => {
+      if (!reduce) {
+        // spotlight: lerp 0.1 toward the real cursor
+        if (c.x !== -999) {
+          c.x += (m.x - c.x) * 0.1;
+          c.y += (m.y - c.y) * 0.1;
+        }
+        const pr = photoRef.current.getBoundingClientRect();
+        const lx = c.x === -999 ? -999 : c.x - pr.left;
+        const ly = c.x === -999 ? -999 : c.y - pr.top;
+        revealRef.current.style.setProperty('--mx', `${lx}px`);
+        revealRef.current.style.setProperty('--my', `${ly}px`);
+
+        // grid parallax: target = (cursor − .5) × 16px, lerp 0.06
+        c.ox += ((m.nx - 0.5) * 16 - c.ox) * 0.06;
+        c.oy += ((m.ny - 0.5) * 16 - c.oy) * 0.06;
+        gridRef.current.setAttribute('x', c.ox.toFixed(2));
+        gridRef.current.setAttribute('y', c.oy.toFixed(2));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  const photo = { backgroundImage: `url(${profileImg})` };
+
+  return (
+    <div ref={heroRef} className={styles.hero}>
+      {/* 1 · grid */}
+      <svg className={styles.heroGrid} width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <pattern ref={gridRef} id="pbGrid" width="48" height="48" patternUnits="userSpaceOnUse" x="0" y="0">
+            <path d="M48 0H0V48" fill="none" stroke="#8fb8e0" strokeWidth="0.6" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#pbGrid)" />
+      </svg>
+      <div className={styles.heroGlow} />
+
+      {/* 2 + 3 · base photo and cursor-spotlight reveal */}
+      <div ref={photoRef} className={styles.photoWrap}>
+        <div className={styles.photoInner}>
+          <div className={styles.photoBase} style={photo} role="img" aria-label="Abdul Kadir" />
+          <div ref={revealRef} className={styles.photoReveal} style={photo} aria-hidden="true" />
+        </div>
+      </div>
+      <div className={styles.heroShade} />
+
+      {/* 4 · stats on fading arcs */}
+      <div className={styles.arcs} aria-hidden="true">
+        <svg viewBox="0 0 380 700" preserveAspectRatio="xMaxYMid meet" className={styles.arcsSvg}>
+          <defs>
+            {ARCS.map((a, i) => {
+              const [sx, sy] = polar(a.r, a.a0);
+              const [ex, ey] = polar(a.r, a.a1);
+              return (
+                <linearGradient key={i} id={`pbArc${i}`} gradientUnits="userSpaceOnUse" x1={sx} y1={sy} x2={ex} y2={ey}>
+                  <stop offset="0%" stopColor="#fff" stopOpacity="0" />
+                  <stop offset="22%" stopColor="#fff" stopOpacity="0.5" />
+                  <stop offset="55%" stopColor="#fff" stopOpacity="0.5" />
+                  <stop offset="85%" stopColor="#fff" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+                </linearGradient>
+              );
+            })}
+          </defs>
+          {ARCS.map((a, i) => {
+            const [sx, sy] = polar(a.r, a.a0);
+            const [ex, ey] = polar(a.r, a.a1);
+            const [dx, dy] = polar(a.r, a.dot);
+            const len = a.r * (((a.a1 - a.a0) * Math.PI) / 180);
+            const lineDelay = 0.4 + i * 0.22;
+            const markDelay = lineDelay + 0.9;
+            return (
+              <g key={i}>
+                <path
+                  className={styles.arcLine}
+                  d={`M ${sx} ${sy} A ${a.r} ${a.r} 0 0 1 ${ex} ${ey}`}
+                  fill="none"
+                  stroke={`url(#pbArc${i})`}
+                  strokeWidth="1.1"
+                  style={{ '--len': len, animationDelay: `${lineDelay}s` }}
+                />
+                <circle className={styles.arcRing} cx={dx} cy={dy} r="7" fill="none" stroke="#f8c61a" strokeOpacity="0.5"
+                  style={{ animationDelay: `${markDelay + 0.3}s` }} />
+                <circle className={styles.arcDot} cx={dx} cy={dy} r="3.4" fill="#f8c61a"
+                  style={{ animationDelay: `${markDelay}s` }} />
+                <text className={styles.arcText} x={dx + 16} y={dy + 4} fill="#fff" fontSize="32" fontWeight="700" letterSpacing="-1"
+                  style={{ animationDelay: `${markDelay + 0.15}s` }}>
+                  {a.num}
+                  <tspan fontSize="19" dy="-10" fill="#f8c61a">{a.suf}</tspan>
+                </text>
+                <text className={styles.arcText} x={dx + 18} y={dy + 22} fill="#fff" fontSize="8.5" fontWeight="600" letterSpacing="2" opacity="0.8"
+                  style={{ animationDelay: `${markDelay + 0.3}s` }}>
+                  {a.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* 5 · text block */}
+      <div className={styles.heroText}>
+        <p className={`${styles.heroRise} ${styles.eyebrow}`} style={{ animationDelay: '0.15s' }}>
+          <CodeIcon style={{ fontSize: 14 }} /> Developer &amp; <em>Reader</em>
+        </p>
+        <h1 className={`${styles.heroRise} ${styles.heroTitle}`} style={{ animationDelay: '0.3s' }}>
+          <span className={styles.t1}>Abdul</span><br />
+          <span className={styles.t2}>Kadir</span> <span className={styles.t1}>MD</span>
+        </h1>
+        <p className={`${styles.heroRise} ${styles.heroBio}`} style={{ animationDelay: '0.5s' }}>
+          I'm a software developer who believes great code and great books share the same soul —
+          clarity, purpose, and depth. When I'm not building web apps, I'm deep in a book,
+          collecting ideas that shape how I think and build.
+        </p>
+        <a href="#reading" className={`${styles.heroRise} ${styles.heroCta}`} style={{ animationDelay: '0.7s' }}>
+          <span className={styles.ctaShine} />
+          <span className={styles.ctaLabel}>Open the shelf</span>
+          <span className={styles.ctaArrow}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  );
 }
 
 /* ───────────────────────── BOOK ART (pure CSS) ───────────────────────── */
@@ -227,8 +414,9 @@ function BookReader({ book, fromRect, getRect, onClose }) {
 
   return createPortal(
     <div ref={rootRef} className={styles.reader} role="dialog" aria-modal="true" aria-label={book.title}>
+      {/* close button lives at the top-RIGHT so it never overlaps the floating Home button */}
       <button type="button" className={styles.readerClose} onClick={close}>
-        CLOSE <span>閉じる</span>
+        CLOSE <span>ESC</span>
       </button>
       <span className={styles.readerBrand}>ABDUL — READING ARCHIVE</span>
 
@@ -538,8 +726,9 @@ function ReadingArchive() {
         <div><span>{N} BOOKS</span><span className={styles.hideSm}>SHELF 01</span></div>
       </div>
 
-      <div className={`${styles.kanji} ${styles.kanjiL}`} aria-hidden="true">読書</div>
-      <div className={`${styles.kanji} ${styles.kanjiR}`} aria-hidden="true">本の旅</div>
+      {/* halftone name instead of kanji */}
+      <div className={`${styles.kanji} ${styles.kanjiL}`} aria-hidden="true">ABDUL</div>
+      <div className={`${styles.kanji} ${styles.kanjiR}`} aria-hidden="true">KADIR</div>
       <div className={styles.floor} />
 
       <div
@@ -703,9 +892,8 @@ function StackRing() {
 
       <div className={styles.vBadge}>
         <i>
-          <svg viewBox="5 1 14 22" preserveAspectRatio="none" fill="rgba(16,112,152,.72)" stroke="rgba(190,236,255,.6)" strokeWidth="1.6" strokeLinejoin="round">
-            <path d="M13.9 1.6 5.5 13.6a.7.7 0 0 0 .6 1.1h4.2l-1 7.7a.7.7 0 0 0 1.25.55l8.3-12.1a.7.7 0 0 0-.6-1.1h-4.2l1-7.7a.7.7 0 0 0-1.25-.55Z" />
-          </svg>
+          {/* sparkle icon */}
+          <TerminalTwoToneIcon/>
         </i>
         <b>Tools I reach for every day</b>
       </div>
@@ -732,8 +920,8 @@ function StackRing() {
       </div>
 
       <div className={styles.stackBtns}>
-        <button type="button" className={styles.glowBtn} onClick={() => nudge(1)}><span>← Prev</span></button>
-        <button type="button" className={styles.glowBtn} onClick={() => nudge(-1)}><span>Next →</span></button>
+        <button type="button" className={styles.glowBtn} onClick={() => nudge(1)}><span><ArrowBackIosTwoToneIcon/> Prev</span></button>
+        <button type="button" className={styles.glowBtn} onClick={() => nudge(-1)}><span>Next <ArrowForwardIosTwoToneIcon/></span></button>
       </div>
     </div>
   );
@@ -745,32 +933,11 @@ function PersonalBody() {
   return (
     <section className={styles.container}>
 
-      {/* ── Personal Intro ── */}
-      <div className={styles.introSection}>
-        <div className={styles.profileWrap}>
-          <img src={profileImg} alt="Abdul Kadir" className={styles.profileImg} />
-          <div className={styles.profileGlow} />
-        </div>
-        <div className={styles.introText}>
-          <span className={styles.badge}><CodeIcon style={{ fontSize: 14 }} /> Developer & Reader</span>
-          <h1 className={styles.name}>Abdul Kadir <span>MD</span></h1>
-          <p className={styles.bio}>
-            I'm a software developer who believes great code and great books share the same soul —
-            clarity, purpose, and depth. When I'm not building web apps, I'm deep in a book,
-            collecting ideas that shape how I think and build.
-          </p>
-          <div className={styles.statRow}>
-            <div className={styles.stat}><span>3rd</span><small>Year Student</small></div>
-            <div className={styles.statDivider} />
-            <div className={styles.stat}><span>19+</span><small>Books Read</small></div>
-            <div className={styles.statDivider} />
-            <div className={styles.stat}><span>49+</span><small>Projects Built</small></div>
-          </div>
-        </div>
-      </div>
+      {/* ── Hero ── */}
+      <Hero />
 
       {/* ── Reading Hobby ── */}
-      <div className={styles.hobbySection}>
+      <div id="reading" className={styles.hobbySection}>
         <div className={styles.sectionLabel}>
           <AutoStoriesIcon style={{ fontSize: 18 }} />
           <span>My Hobby</span>
@@ -803,7 +970,7 @@ function PersonalBody() {
               </div>
               <div className={styles.clientStars}>
                 {[...Array(c.stars)].map((_, s) => (
-                  <StarIcon key={s} style={{ fontSize: 16, color: '#f59e0b' }} />
+                  <StarIcon key={s} style={{ fontSize: 16, color: '#f8c61a' }} />
                 ))}
               </div>
               <p className={styles.clientComment}>"{c.comment}"</p>
@@ -819,7 +986,7 @@ function PersonalBody() {
           <CodeIcon style={{ fontSize: 18 }} />
           <span>What I Build With</span>
         </div>
-        <h2 className={styles.sectionTitle}>My Stack 🛠️</h2>
+        <h2 className={styles.sectionTitle}>My Stack <TerminalTwoToneIcon/></h2>
         <p className={styles.sectionSub}>The tools I reach for every day — tried, tested, trusted.</p>
         <StackRing />
       </div>
