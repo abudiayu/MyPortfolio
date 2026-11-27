@@ -9,6 +9,7 @@ import Contact from './Contact/Contact';
 import PersonalInfo from './PersonalInfo/PersonalInfo';
 import { KeyboardArrowUp } from '@mui/icons-material';
 import Footer from './components/Footer/Footer';
+import Success from './Success/Success';
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -69,6 +70,7 @@ function App() {
             <Skill/>
             <About/>
             <Projucts/>
+            <Success/>
             <Footer/>
             
             {showScrollTop && (
