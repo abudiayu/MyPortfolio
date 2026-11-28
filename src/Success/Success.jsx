@@ -13,12 +13,18 @@ import styles from "./Success.module.css";
    Put them in src/assets/certificates/ and rename the paths.
    Any image shape works: it is fitted inside the frame.
    ═════════════════════════════════════════════════════════ */
-import cert1 from "../assets/my-photo.png";
-import cert2 from "../assets/my-photo.png";
-import cert3 from "../assets/my-photo.png";
-import cert4 from "../assets/my-photo.png";
-import cert5 from "../assets/my-photo.png";
-import cert6 from "../assets/my-photo.png";
+import cert1 from "../assets/Certificate/cert1.png";
+import cert2 from "../assets/Certificate/cert2.png";
+import cert3 from "../assets/Certificate/cert3.png";
+import cert4 from "../assets/Certificate/cert4.png";
+import cert5 from "../assets/Certificate/cert5.png";
+import cert6 from "../assets/Certificate/cert6.png";
+import cert7 from "../assets/Certificate/cert7.png";
+import cert8 from "../assets/Certificate/cert8.png";
+import cert9 from "../assets/Certificate/cert9.png";
+import cert10 from "../assets/Certificate/cert10.png";
+import cert11 from "../assets/Certificate/cert11.png";
+import cert12 from "../assets/Certificate/cert12.png";
 
 /* ═════════════════════════════════════════════════════════
    2. EDIT THE DETAILS OF EACH CERTIFICATE (placeholders now)
@@ -93,6 +99,78 @@ const CERTS = [
   },
   {
     image: cert6,
+    title: "Certificate Title Six",
+    issuer: "Issuing Organization",
+    date: "Month 2024",
+    credentialId: "",
+    credentialUrl: "",
+    description: "A short line about what this certificate proves.",
+    about: "Write a longer paragraph about this certificate.",
+    learned: ["Something you learned", "Something else you learned"],
+    skills: ["Git", "Teamwork"],
+  },
+  {
+    image: cert7,
+    title: "Certificate Title Six",
+    issuer: "Issuing Organization",
+    date: "Month 2024",
+    credentialId: "",
+    credentialUrl: "",
+    description: "A short line about what this certificate proves.",
+    about: "Write a longer paragraph about this certificate.",
+    learned: ["Something you learned", "Something else you learned"],
+    skills: ["Git", "Teamwork"],
+  },
+  {
+    image: cert8,
+    title: "Certificate Title Six",
+    issuer: "Issuing Organization",
+    date: "Month 2024",
+    credentialId: "",
+    credentialUrl: "",
+    description: "A short line about what this certificate proves.",
+    about: "Write a longer paragraph about this certificate.",
+    learned: ["Something you learned", "Something else you learned"],
+    skills: ["Git", "Teamwork"],
+  },
+  {
+    image: cert9,
+    title: "Certificate Title Six",
+    issuer: "Issuing Organization",
+    date: "Month 2024",
+    credentialId: "",
+    credentialUrl: "",
+    description: "A short line about what this certificate proves.",
+    about: "Write a longer paragraph about this certificate.",
+    learned: ["Something you learned", "Something else you learned"],
+    skills: ["Git", "Teamwork"],
+  },
+  {
+    image: cert10,
+    title: "Certificate Title Six",
+    issuer: "Issuing Organization",
+    date: "Month 2024",
+    credentialId: "",
+    credentialUrl: "",
+    description: "A short line about what this certificate proves.",
+    about: "Write a longer paragraph about this certificate.",
+    learned: ["Something you learned", "Something else you learned"],
+    skills: ["Git", "Teamwork"],
+  },
+  {
+    image: cert11,
+    title: "Certificate Title Six",
+    issuer: "Issuing Organization",
+    date: "Month 2024",
+    credentialId: "",
+    credentialUrl: "",
+    description: "A short line about what this certificate proves.",
+    about: "Write a longer paragraph about this certificate.",
+    learned: ["Something you learned", "Something else you learned"],
+    skills: ["Git", "Teamwork"],
+  },
+  {
+    image: cert12,
     title: "Certificate Title Six",
     issuer: "Issuing Organization",
     date: "Month 2024",
