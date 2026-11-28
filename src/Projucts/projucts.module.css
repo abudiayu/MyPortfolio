@@ -111,6 +111,7 @@
 
 /* ── card ────────────────────────────────────────────────── */
 .card {
+  position: relative;
   width: 100%;
   background: #0c0c0c;
   border: 2px solid #d7e2ea;
@@ -125,10 +126,29 @@
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
   pointer-events: auto;
   will-change: transform;
+  backface-visibility: hidden;
 }
 @media (min-width: 480px)  { .card { border-radius: 36px; padding: 20px; gap: 14px; } }
 @media (min-width: 640px)  { .card { border-radius: 50px; padding: 24px; gap: 18px; } }
 @media (min-width: 768px)  { .card { border-radius: 60px; padding: 32px; gap: 22px; } }
+
+/* soft shade that deepens as newer cards cover this one */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* card contents glide in one after another */
+.topRow,
+.btnRow,
+.imageGrid {
+  will-change: transform, opacity;
+}
 
 /* ── side text (desktop only) ────────────────────────────── */
 .side {
@@ -137,7 +157,7 @@
   gap: 12px;
   align-self: center;
   pointer-events: none;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
 }
 @media (min-width: 1200px) {
   .side { display: flex; grid-row: 1; }
@@ -410,4 +430,169 @@
 .imgRight {
   height: 100%;
   width: 100%;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ARCHITECTURAL SCROLL RULER
+   A drafting-style scale on the right edge of the pinned stage.
+   Long ticks = projects, short ticks = the in-between scroll.
+   A diamond marker glides along it; the line fills as you pass.
+   ══════════════════════════════════════════════════════════ */
+.ruler {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: none;
+  will-change: opacity;
+}
+@media (min-width: 640px)  { .ruler { right: 12px; } }
+@media (min-width: 1024px) { .ruler { right: 20px; } }
+
+/* big current number above the scale */
+.readout {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 640px) { .readout { display: flex; } }
+
+.readoutNum {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #d7e2ea;
+  animation: numIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.readoutTotal {
+  margin-top: 5px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #8aa4b8;
+}
+@keyframes numIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* the scale itself */
+.track {
+  position: relative;
+  width: 16px;
+  height: min(52vh, 480px);
+}
+@media (min-width: 640px) { .track { width: 30px; } }
+
+.spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: rgba(215, 226, 234, 0.18);
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -0.5px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #8aa4b8, #d7e2ea);
+  box-shadow: 0 0 10px rgba(215, 226, 234, 0.35);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* ticks */
+.tick {
+  position: absolute;
+  right: 0;
+  width: 5px;
+  height: 1px;
+  background: rgba(215, 226, 234, 0.22);
+  transform: translateY(-50%);
+  transition: background 0.3s ease, width 0.3s ease;
+}
+.tickMajor {
+  width: 12px;
+  background: rgba(215, 226, 234, 0.4);
+}
+.tickCap {
+  width: 22px;
+}
+.tickOn {
+  background: rgba(215, 226, 234, 0.85);
+}
+.tickActive {
+  width: 20px;
+  background: #fff;
+}
+
+/* the gliding marker: crosshair line + diamond */
+.marker {
+  position: absolute;
+  right: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  will-change: top;
+}
+.markerLine {
+  position: absolute;
+  right: 4px;
+  top: -0.5px;
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(to left, #d7e2ea, rgba(215, 226, 234, 0));
+}
+.markerDot {
+  position: absolute;
+  right: -4px;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+  background: #0c0c0c;
+  border: 1.5px solid #d7e2ea;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 4px rgba(215, 226, 234, 0.08), 0 0 16px rgba(215, 226, 234, 0.45);
+}
+.markerDot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #d7e2ea;
+  animation: ping 2.4s ease-out infinite;
+}
+@keyframes ping {
+  from { transform: scale(1);   opacity: 0.7; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+
+/* small vertical caption under the scale (desktop only) */
+.rulerLabel {
+  display: none;
+  writing-mode: vertical-rl;
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #8aa4b8;
+  opacity: 0.7;
+}
+@media (min-width: 1024px) { .rulerLabel { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .readoutNum,
+  .markerDot::after { animation: none; }
+  .tick { transition: none; }
 }

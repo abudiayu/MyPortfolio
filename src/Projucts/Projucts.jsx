@@ -1,5 +1,12 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState } from 'react'
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValueEvent,
+  useReducedMotion,
+} from 'framer-motion'
 import styles from './projucts.module.css'
 
 const FALLBACK_IMG =
@@ -195,17 +202,108 @@ const TEXT_IN_START = 0.2    // text starts fading in (share of turn)
 const TEXT_IN_LEN = 0.15     // how long the fade-in takes
 const TEXT_OUT_LEN = 0.1     // how long the fade-out takes (starts when the NEXT card starts)
 
+/* ─── smooth-scroll feel (tweak these for a looser / tighter glide) ─── */
+const SPRING = { stiffness: 110, damping: 28, mass: 0.35, restDelta: 0.0002 }
+const TILT = 7               // degrees a card tilts back while it slides in
+const DIM = 0.22             // how dark a card gets once newer cards cover it (0 → 1)
+const REVEAL_RISE = 26       // px the card contents rise while fading in
+
 /* ─── stack look (tweak these to change the card pile) ──── */
 const MAX_PEEK = 3           // how many cards behind the active one show their top edge
 const PEEK = 18              // px between each visible edge
 const STACK_TOP = 96 + MAX_PEEK * PEEK  // where the active card sits (px from top)
 
+/* ─── scroll ruler (architectural indicator) ────────────── */
+const MINOR_PER_MAJOR = 5    // small ticks between two project ticks
+const STEPS = (TOTAL - 1) * MINOR_PER_MAJOR
+
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))
-const easeOut = (t) => 1 - Math.pow(1 - t, 3)
+const easeOut = (t) => 1 - Math.pow(1 - t, 4)
+
+const pad = (n) => String(n).padStart(2, '0')
 
 const handleImgError = (e) => {
   e.currentTarget.onerror = null
   e.currentTarget.src = FALLBACK_IMG
+}
+
+/* 0 → 1 while card `index` is sliding in (raw, un-eased) */
+const landing = (v, index) => (index === 0 ? 1 : clamp((v - index * S) / (ENTER * S)))
+
+/* content of a card fades + rises in, one piece after another */
+const revealAt = (v, index, delay) =>
+  index === 0 ? 1 : clamp((landing(v, index) - delay) / (1 - delay))
+
+function useReveal(progress, index, delay) {
+  const opacity = useTransform(progress, (v) => revealAt(v, index, delay))
+  const y = useTransform(progress, (v) => (1 - easeOut(revealAt(v, index, delay))) * REVEAL_RISE)
+  return { opacity, y }
+}
+
+/* continuous "which project are we on" value, 0 → 1 along the ruler.
+   It glides between ticks in step with each card landing. */
+const rulerPosition = (v) => {
+  let c = 0
+  for (let j = 1; j < TOTAL; j++) {
+    c += easeOut(clamp((v - j * S) / (ENTER * S)))
+  }
+  return c / (TOTAL - 1)
+}
+
+/* ─── architectural scroll ruler (only lives inside the Projects stage) ─── */
+function ScrollRuler({ progress }) {
+  const pos = useTransform(progress, rulerPosition)
+  const top = useTransform(pos, (p) => `${p * 100}%`)
+  const opacity = useTransform(
+    progress,
+    (v) => clamp(v / 0.015) * (1 - clamp((v - 0.985) / 0.015))
+  )
+
+  const [active, setActive] = useState(0)
+  const [reached, setReached] = useState(0)
+
+  useMotionValueEvent(pos, 'change', (p) => {
+    const a = Math.min(TOTAL - 1, Math.round(p * (TOTAL - 1)))
+    const r = Math.round(p * STEPS)
+    setActive((prev) => (prev === a ? prev : a))
+    setReached((prev) => (prev === r ? prev : r))
+  })
+
+  return (
+    <motion.div className={styles.ruler} style={{ opacity }} aria-hidden="true">
+      <div className={styles.readout}>
+        <span key={active} className={styles.readoutNum}>{pad(active + 1)}</span>
+        <span className={styles.readoutTotal}>/ {pad(TOTAL)}</span>
+      </div>
+
+      <div className={styles.track}>
+        <span className={styles.spine} />
+        <motion.span className={styles.fill} style={{ scaleY: pos }} />
+
+        {Array.from({ length: STEPS + 1 }, (_, k) => {
+          const major = k % MINOR_PER_MAJOR === 0
+          const cap = k === 0 || k === STEPS
+          const cls = [
+            styles.tick,
+            major && styles.tickMajor,
+            cap && styles.tickCap,
+            k <= reached && styles.tickOn,
+            major && k === active * MINOR_PER_MAJOR && styles.tickActive,
+          ]
+            .filter(Boolean)
+            .join(' ')
+          return <span key={k} className={cls} style={{ top: `${(k / STEPS) * 100}%` }} />
+        })}
+
+        <motion.div className={styles.marker} style={{ top }}>
+          <span className={styles.markerLine} />
+          <span className={styles.markerDot} />
+        </motion.div>
+      </div>
+
+      <span className={styles.rulerLabel}>Index</span>
+    </motion.div>
+  )
 }
 
 /* ─── single card ───────────────────────────────────────── */
@@ -220,6 +318,11 @@ function ProjectCard({ project, index, progress }) {
     return `${(1 - easeOut(t)) * 105}vh`
   })
 
+  /* the card tilts back a little while it rises, then settles flat */
+  const rotateX = useTransform(progress, (v) =>
+    index === 0 ? 0 : (1 - easeOut(landing(v, index))) * TILT
+  )
+
   /* how many newer cards have landed on top of this one (smooth, 0 → …) */
   const covered = (v) => {
     let c = 0
@@ -233,6 +336,14 @@ function ProjectCard({ project, index, progress }) {
   const scale = useTransform(progress, (v) => 1 - covered(v) * 0.03)
   const peekY = useTransform(progress, (v) => -covered(v) * PEEK)
 
+  /* older cards also fall back into shadow as newer ones cover them */
+  const dimOpacity = useTransform(progress, (v) => (covered(v) / MAX_PEEK) * DIM * MAX_PEEK)
+
+  /* card contents arrive one after another */
+  const revealTop = useReveal(progress, index, 0.05)
+  const revealBtns = useReveal(progress, index, 0.25)
+  const revealImgs = useReveal(progress, index, 0.4)
+
   /* side text: fades in after the card settles, stays while you read,
      fades out only when the NEXT card starts to come */
   const textIn = (v) =>
@@ -245,6 +356,10 @@ function ProjectCard({ project, index, progress }) {
     const shift = (1 - textIn(v)) * 40 + textOut(v) * 30
     return isLeft ? -shift : shift
   })
+  const textBlur = useTransform(
+    progress,
+    (v) => `blur(${((1 - textIn(v)) + textOut(v)) * 6}px)`
+  )
 
   return (
     <div
@@ -254,7 +369,7 @@ function ProjectCard({ project, index, progress }) {
       {/* ── side text (left for odd projects, right for even) ── */}
       <motion.aside
         className={`${styles.side} ${isLeft ? styles.sideLeft : styles.sideRight}`}
-        style={{ opacity: textOpacity, x: textX }}
+        style={{ opacity: textOpacity, x: textX, filter: textBlur }}
       >
         <span className={styles.sideLabel}>About the project</span>
         <span className={styles.sideRule} />
@@ -277,10 +392,16 @@ function ProjectCard({ project, index, progress }) {
       <motion.div className={styles.cardWrap} style={{ y: peekY }}>
         <motion.div
           className={styles.card}
-          style={{ y, scale, transformOrigin: 'top center' }}
+          style={{
+            y,
+            scale,
+            rotateX,
+            transformPerspective: 1400,
+            transformOrigin: 'top center',
+          }}
         >
           {/* ── top row ── */}
-          <div className={styles.topRow}>
+          <motion.div className={styles.topRow} style={revealTop}>
             <span className={styles.projectNumber}>{project.number}</span>
 
             <div className={styles.titleBlock}>
@@ -304,10 +425,10 @@ function ProjectCard({ project, index, progress }) {
             >
               Live Project
             </a>
-          </div>
+          </motion.div>
 
           {/* ── action buttons ── */}
-          <div className={styles.btnRow}>
+          <motion.div className={styles.btnRow} style={revealBtns}>
             <a
               href={project.live}
               target="_blank"
@@ -326,10 +447,10 @@ function ProjectCard({ project, index, progress }) {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
-          </div>
+          </motion.div>
 
           {/* ── image grid ── */}
-          <div className={styles.imageGrid}>
+          <motion.div className={styles.imageGrid} style={revealImgs}>
             <div className={styles.leftCol}>
               <img
                 src={project.images.leftTop}
@@ -356,7 +477,10 @@ function ProjectCard({ project, index, progress }) {
                 onError={handleImgError}
               />
             </div>
-          </div>
+          </motion.div>
+
+          {/* soft shade that deepens as newer cards cover this one */}
+          <motion.span className={styles.dim} style={{ opacity: dimOpacity }} aria-hidden="true" />
         </motion.div>
       </motion.div>
     </div>
@@ -366,12 +490,17 @@ function ProjectCard({ project, index, progress }) {
 /* ─── section ───────────────────────────────────────────── */
 export default function Projucts() {
   const containerRef = useRef(null)
+  const reduceMotion = useReducedMotion()
 
   /* one shared progress value (0 → 1) for the whole stack */
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   })
+
+  /* a spring turns every wheel notch / touch flick into a fluid glide */
+  const smoothProgress = useSpring(scrollYProgress, SPRING)
+  const progress = reduceMotion ? scrollYProgress : smoothProgress
 
   return (
     <section id="projects" className={styles.section}>
@@ -392,9 +521,12 @@ export default function Projucts() {
               key={project.number}
               project={project}
               index={i}
-              progress={scrollYProgress}
+              progress={progress}
             />
           ))}
+
+          {/* architectural scroll indicator: visible only while this stage is pinned */}
+          <ScrollRuler progress={progress} />
         </div>
       </div>
     </section>
